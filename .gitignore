@@ -1,0 +1,8 @@
+# Build artifacts
+/kariz-sdk-go
+*.test
+*.out
+
+# IDE
+/.idea/
+.vscode/
