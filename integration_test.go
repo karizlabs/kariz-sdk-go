@@ -104,7 +104,7 @@ func TestIntegrationSendConsumeAndDuplicate(t *testing.T) {
 		t.Fatal("message was not settled")
 	}
 
-	again, err := q.Send(ctx, map[string]string{"to": "user@example.com"}, &SendOptions{MessageID: sent.MessageID})
+	again, err := q.Send(ctx, map[string]string{"to": "user@example.com"}, &SendOptions{MessageID: sent.MessageID, Headers: map[string]string{"source": "test"}})
 	if err != nil || !again.Duplicate {
 		t.Fatalf("expected duplicate: %+v %v", again, err)
 	}

@@ -22,6 +22,8 @@ package main
 import (
 	"context"
 	"log"
+	"os"
+	"os/signal"
 
 	"github.com/karizlabs/kariz-sdk-go"
 )
@@ -53,13 +55,33 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// During shutdown:
+	// Keep running until Ctrl+C, then shut down.
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt)
+	select {
+	case <-stop:
+	case <-worker.Done():
+	}
 	_ = worker.Close(0)
-	_ = client.Close()
 }
 ```
 
 Replace the placeholder with your API key; never commit a real key to source control. `sendEmail` represents your application code. The queue must exist before publishing or consuming.
+
+## Coming from Node.js
+
+| Node.js | Go |
+| --- | --- |
+| `new Kariz({ apiKey })` | `kariz.New(kariz.Options{APIKey: key})` |
+| `kariz.queue(name)` | `client.Queue(name)` (also returns an error) |
+| `queue.send(data, options)` | `queue.Send(ctx, data, &options)` |
+| `queue.consume(handler)` | `queue.StartConsume(ctx, handler, nil)` |
+| no equivalent | `queue.Consume(ctx, handler, nil)` (blocks) |
+| `autoAck: false` | `ManualAck: true` |
+| `throw new NonRetryableError(...)` | `return kariz.NonRetryable(err)` |
+| `for await` over `queues()` / `deadLetters()` | returns a slice |
+
+Other methods have the same names, starting with a capital letter.
 
 ## Authentication
 
@@ -98,7 +120,8 @@ Returning `nil` from a handler acknowledges the message. Returning an error retr
 
 ```go
 worker, err := queue.StartConsume(ctx, func(ctx context.Context, message *kariz.Message) error {
-	if message.Data["email"] == nil {
+	data, _ := message.Data.(map[string]any)
+	if data["email"] == nil {
 		return kariz.NonRetryable(errors.New("email is required"))
 	}
 	return sendEmail(message.Data)
