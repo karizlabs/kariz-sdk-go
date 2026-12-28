@@ -68,21 +68,6 @@ func main() {
 
 Replace the placeholder with your API key; never commit a real key to source control. `sendEmail` represents your application code. The queue must exist before publishing or consuming.
 
-## Coming from Node.js
-
-| Node.js | Go |
-| --- | --- |
-| `new Kariz({ apiKey })` | `kariz.New(kariz.Options{APIKey: key})` |
-| `kariz.queue(name)` | `client.Queue(name)` (also returns an error) |
-| `queue.send(data, options)` | `queue.Send(ctx, data, &options)` |
-| `queue.consume(handler)` | `queue.StartConsume(ctx, handler, nil)` |
-| no equivalent | `queue.Consume(ctx, handler, nil)` (blocks) |
-| `autoAck: false` | `ManualAck: true` |
-| `throw new NonRetryableError(...)` | `return kariz.NonRetryable(err)` |
-| `for await` over `queues()` / `deadLetters()` | returns a slice |
-
-Other methods have the same names, starting with a capital letter.
-
 ## Authentication
 
 Create an API key and configure its permissions in the KARIZ platform, then pass that key to `kariz.New`. The SDK does not create API keys or configure permissions. Assign the scopes your application needs:
