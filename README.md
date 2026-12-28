@@ -199,19 +199,6 @@ if kariz.ErrorCodeOf(err) == kariz.CodeAlreadyExists {
 }
 ```
 
-## Development
-
-```sh
-go vet ./...
-go test -race ./...
-```
-
-Unit tests run against an in-process fake gRPC server. Integration and disconnect tests are skipped unless `KARIZ_TEST_URL` and `KARIZ_TEST_KEY` are set:
-
-```sh
-KARIZ_TEST_URL=localhost:3002 KARIZ_TEST_KEY=krz_test go test -race ./...
-```
-
 ## License
 
 This package is licensed under the [Apache License, Version 2.0](./LICENSE).
