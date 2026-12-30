@@ -214,4 +214,5 @@ This package is licensed under the [Apache License, Version 2.0](./LICENSE).
 ## Links
 
 - [KARIZ](https://kariz.net)
+- [Go package](https://pkg.go.dev/github.com/karizlabs/kariz-sdk-go)
 - [Source code](https://github.com/karizlabs/kariz-sdk-go)
